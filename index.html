@@ -70,14 +70,15 @@
       }
       .side-tab.left{
         left:0; background:var(--pistachio-dark); color:#fff;
-        border-left:none; border-radius:0 12px 12px 0;
-        transform:translateY(-50%) rotate(180deg);
+        border-right:none; border-radius:12px 0 0 12px;
       }
       .side-tab.right{
         right:0; background:var(--plum-dark); color:var(--cream);
         border-right:none; border-radius:12px 0 0 12px;
       }
       .side-tab:focus-visible{outline:3px solid var(--gold-bright); outline-offset:2px;}
+      .side-tab .arr{display:inline-flex; align-items:center; justify-content:center; line-height:0;}
+      .side-tab .arr svg{width:19px; height:19px; display:block;}
 
       /* ---------- Layout ---------- */
       main{
@@ -250,8 +251,8 @@
       <div class="sub">Houston, Texas</div>
     </header>
 
-    <a class="side-tab left" href="tel:+18664334001" aria-label="Book now, call 1-866-433-4001">Book Now &#8595;</a>
-    <button class="side-tab right" type="button" id="toTop" aria-label="Back to top">Back To Top &#8593;</button>
+    <a class="side-tab left" href="tel:+18664334001" aria-label="Book now, call 1-866-433-4001">Book Now <span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 14l7 7 7-7"/></svg></span></a>
+    <button class="side-tab right" type="button" id="toTop" aria-label="Back to top"><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V3"/><path d="M5 10l7-7 7 7"/></svg></span> Back To Top</button>
 
     <main>
       <section class="hero">
