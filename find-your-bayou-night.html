@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Find Your Bayou Night — DD's Bayou Kitchen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --plum:#5C2A3E;
+        --plum-dark:#46202F;
+        --plum-deep:#38202B;
+        --pistachio:#A9BC9A;
+        --pistachio-dark:#7E9370;
+        --cream:#FAF3E3;
+        --cream-soft:#FFFaf0;
+        --gold:#C9A227;
+        --gold-bright:#E3BC3A;
+        --ink:#33202A;
+      }
+      *{box-sizing:border-box;}
+      html{scroll-behavior:smooth;}
+      body{
+        margin:0;
+        background:var(--plum);
+        background-image:radial-gradient(ellipse 900px 500px at 50% -100px, rgba(201,162,39,.16), transparent 65%);
+        color:var(--cream);
+        font-family:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size:18px;
+        line-height:1.55;
+        text-align:center;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{font-family:"DM Serif Display", Georgia, serif; font-weight:400; margin:0; line-height:1.12;}
+
+      /* ---------- Sticky top bar ---------- */
+      .topbar{
+        position:sticky; top:0; z-index:40;
+        background:var(--plum-dark);
+        border-bottom:3px solid var(--gold);
+        padding:12px 56px 11px;
+      }
+      .topbar .brand{
+        font-family:"DM Serif Display", Georgia, serif;
+        font-size:clamp(22px,5.4vw,30px);
+        color:var(--cream);
+        letter-spacing:.01em;
+      }
+      .topbar .brand em{font-style:normal; color:var(--gold-bright);}
+      .topbar .sub{
+        font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+        color:var(--pistachio); margin-top:2px;
+      }
+
+      /* ---------- Side tabs ---------- */
+      .side-tab{
+        position:fixed; top:50%; transform:translateY(-50%);
+        z-index:50;
+        writing-mode:vertical-rl;
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        min-width:40px; min-height:170px;
+        padding:16px 9px;
+        font-size:14px; font-weight:900; letter-spacing:.22em; text-transform:uppercase;
+        text-decoration:none; border:2px solid var(--gold);
+        cursor:pointer; font-family:inherit;
+      }
+      .side-tab.left{
+        left:0; background:var(--pistachio-dark); color:#fff;
+        border-left:none; border-radius:0 12px 12px 0;
+        transform:translateY(-50%) rotate(180deg);
+      }
+      .side-tab.right{
+        right:0; background:var(--plum-dark); color:var(--cream);
+        border-right:none; border-radius:12px 0 0 12px;
+      }
+      .side-tab:focus-visible{outline:3px solid var(--gold-bright); outline-offset:2px;}
+
+      /* ---------- Layout ---------- */
+      main{
+        max-width:680px; margin:0 auto;
+        padding:34px 58px 30px;
+      }
+      .hero h1{
+        font-size:clamp(40px,9.5vw,58px);
+        color:var(--cream);
+      }
+      .hero h1 em{font-style:normal; color:var(--gold-bright);}
+      .hero p{
+        max-width:480px; margin:14px auto 0;
+        font-size:19px; color:#F3E7CE;
+      }
+      .hero .who{
+        margin-top:12px; font-size:16px; color:var(--pistachio); font-weight:700;
+      }
+
+      /* ---------- Quiz card ---------- */
+      .card{
+        background:var(--cream);
+        color:var(--ink);
+        border-radius:18px;
+        border-top:6px solid var(--gold);
+        padding:30px 26px 28px;
+        margin-top:30px;
+        box-shadow:0 18px 44px rgba(0,0,0,.35);
+      }
+      .progress-row{
+        display:flex; align-items:center; justify-content:center; gap:10px;
+        margin-bottom:8px;
+      }
+      .dot{width:13px; height:13px; border-radius:50%; background:#DCCFB2; border:2px solid #C9B98F;}
+      .dot.on{background:var(--gold); border-color:var(--gold);}
+      .dot.done{background:var(--pistachio-dark); border-color:var(--pistachio-dark);}
+      .step-label{
+        font-size:14px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; color:#8A6D1F;
+      }
+      .card h2{
+        font-size:clamp(28px,6.6vw,38px);
+        color:var(--plum);
+        margin:6px 0 22px;
+      }
+      .choices{display:grid; gap:13px;}
+      .choice{
+        appearance:none; width:100%;
+        min-height:60px;
+        padding:15px 18px;
+        background:#fff;
+        border:2.5px solid var(--plum);
+        border-radius:14px;
+        color:var(--plum);
+        font-family:inherit; font-size:19px; font-weight:700;
+        cursor:pointer;
+        transition:background .15s ease, transform .15s ease;
+      }
+      .choice:hover, .choice:focus-visible{background:#EFF3E8; outline:none; border-color:var(--pistachio-dark);}
+      .choice:active{transform:scale(.985);}
+      .back-btn{
+        margin-top:20px;
+        background:none; border:none; cursor:pointer;
+        font-family:inherit; font-size:16px; font-weight:700;
+        color:#7A5A18; text-decoration:underline; text-underline-offset:3px;
+        min-height:44px; padding:8px 14px;
+      }
+
+      /* ---------- Result ---------- */
+      .result-tag{
+        display:inline-block;
+        background:var(--pistachio); color:var(--plum-deep);
+        font-size:14px; font-weight:900; letter-spacing:.14em; text-transform:uppercase;
+        padding:7px 16px; border-radius:999px;
+      }
+      .card h2.result-name{
+        font-size:clamp(40px,10vw,54px);
+        margin:14px 0 4px;
+      }
+      .price{
+        font-family:"DM Serif Display", Georgia, serif;
+        font-size:clamp(26px,6vw,32px);
+        color:#8A6D1F;
+        margin:2px 0 10px;
+      }
+      .result-desc{font-size:19px; max-width:440px; margin:0 auto;}
+      .how{
+        list-style:none; margin:24px auto 4px; padding:20px 10px 6px;
+        border-top:2px dashed #D8C69A;
+        display:grid; gap:10px; max-width:400px;
+      }
+      .how li{font-size:18px; font-weight:500; display:flex; align-items:center; justify-content:center; gap:10px;}
+      .how .n{
+        flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+        background:var(--plum); color:var(--cream);
+        font-size:15px; font-weight:900;
+        display:inline-flex; align-items:center; justify-content:center;
+      }
+      .book-btn{
+        display:block;
+        margin:26px auto 0;
+        max-width:440px;
+        background:var(--gold);
+        color:var(--plum-deep);
+        text-decoration:none;
+        border-radius:999px;
+        padding:20px 22px 16px;
+        box-shadow:0 10px 26px rgba(140,105,10,.35);
+        transition:background .15s ease, transform .15s ease;
+      }
+      .book-btn:hover, .book-btn:focus-visible{background:var(--gold-bright); outline:none;}
+      .book-btn:active{transform:scale(.985);}
+      .book-btn .big{display:block; font-size:clamp(24px,6vw,30px); font-weight:900; line-height:1.15;}
+      .book-btn .num{display:block; font-size:19px; font-weight:700; margin-top:3px;}
+      .treat-btn{
+        display:block;
+        margin:14px auto 0;
+        max-width:440px;
+        background:var(--pistachio);
+        color:var(--plum-deep);
+        text-decoration:none;
+        border:2px solid var(--pistachio-dark);
+        border-radius:999px;
+        padding:16px 22px;
+        font-size:20px; font-weight:900; line-height:1.2;
+        transition:background .15s ease, transform .15s ease;
+      }
+      .treat-btn:hover, .treat-btn:focus-visible{background:#BCCFB0; outline:none;}
+      .treat-btn:active{transform:scale(.985);}
+      .home-link-wrap{margin-top:24px; text-align:center;}
+      .home-link{
+        display:inline-block;
+        color:var(--gold-bright); font-weight:700; font-size:17px;
+        text-decoration:underline; text-underline-offset:4px;
+        min-height:44px; padding:10px 14px;
+      }
+      .home-link:hover, .home-link:focus-visible{color:var(--cream); outline:none;}
+      .answers-note{font-size:15px; color:#6d5a44; margin-top:18px;}
+      .again-btn{
+        margin-top:8px;
+        background:none; border:none; cursor:pointer;
+        font-family:inherit; font-size:16px; font-weight:700;
+        color:var(--plum); text-decoration:underline; text-underline-offset:3px;
+        min-height:44px; padding:8px 14px;
+      }
+      .hidden{display:none !important;}
+
+      footer{
+        padding:8px 58px 44px;
+        font-size:15px; color:#E4D5B8;
+      }
+      footer .fname{font-family:"DM Serif Display", Georgia, serif; font-size:19px; color:var(--cream);}
+      footer a{color:var(--gold-bright); font-weight:700;}
+
+      @media (max-width:480px){
+        main{padding:28px 52px 24px;}
+        footer{padding-left:52px; padding-right:52px;}
+        .topbar{padding-left:52px; padding-right:52px;}
+        .card{padding:26px 18px 24px;}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto;}
+        .choice, .book-btn, .treat-btn{transition:none;}
+      }
+    </style>
+  </head>
+  <body id="top">
+
+    <header class="topbar">
+      <div class="brand">DD's <em>Bayou Kitchen</em></div>
+      <div class="sub">Houston, Texas</div>
+    </header>
+
+    <a class="side-tab left" href="tel:+18664334001" aria-label="Book now, call 1-866-433-4001">Book Now &#8595;</a>
+    <button class="side-tab right" type="button" id="toTop" aria-label="Back to top">Back To Top &#8593;</button>
+
+    <main>
+      <section class="hero">
+        <h1>Find Your <em>Bayou Night</em></h1>
+        <p>Answer 3 easy questions. We will tell you which dinner fits you best.</p>
+        <p class="who">Chef Dedra Spears, known as Dee-Dee, cooks for you at your home.</p>
+      </section>
+
+      <!-- QUIZ -->
+      <section class="card" id="quizCard" aria-live="polite">
+        <div class="progress-row" aria-hidden="true">
+          <span class="dot" id="dot1"></span>
+          <span class="dot" id="dot2"></span>
+          <span class="dot" id="dot3"></span>
+        </div>
+        <div class="step-label" id="stepLabel">Question 1 of 3</div>
+        <h2 id="questionText">What is the occasion?</h2>
+        <div class="choices" id="choices"></div>
+        <button class="back-btn hidden" type="button" id="backBtn">&#8592; Back</button>
+      </section>
+
+      <!-- RESULT -->
+      <section class="card hidden" id="resultCard" aria-live="polite">
+        <span class="result-tag">Your best fit</span>
+        <h2 class="result-name" id="resultName">The Alma</h2>
+        <p class="price" id="resultPrice">$70 for each person</p>
+        <p class="result-desc" id="resultDesc"></p>
+
+        <ul class="how">
+          <li><span class="n">1</span> Dee-Dee comes to your home.</li>
+          <li><span class="n">2</span> She shops for the food.</li>
+          <li><span class="n">3</span> She cooks and serves.</li>
+          <li><span class="n">4</span> She cleans up.</li>
+        </ul>
+        <p style="margin:12px 0 0; font-weight:700;">You just sit down and eat.</p>
+
+        <a class="book-btn" href="tel:+18664334001">
+          <span class="big">Book Your Free Call</span>
+          <span class="num">Call 1-866-433-4001</span>
+        </a>
+
+        <a class="treat-btn" href="https://chadp23-dot.github.io/which-treat-is-yours/">Now pick your treat</a>
+
+        <p class="answers-note" id="answersNote"></p>
+        <button class="again-btn" type="button" id="againBtn">Start over</button>
+      </section>
+
+      <nav class="home-link-wrap" aria-label="Back to main site">
+        <a class="home-link" href="https://chadp23-dot.github.io/dds-bayou-kitchen/">Back to DD's Bayou Kitchen</a>
+      </nav>
+    </main>
+
+    <footer>
+      <div class="fname">DD's Bayou Kitchen</div>
+      <p style="margin:6px 0 0;">Chef Dedra Spears (Dee-Dee) &middot; Houston, Texas<br />
+      Call <a href="tel:+18664334001">1-866-433-4001</a></p>
+    </footer>
+
+    <script>
+      var questions = [
+        {
+          text: "What is the occasion?",
+          choices: [
+            { label: "Dinner with family", key: "family" },
+            { label: "A celebration", key: "celebration" },
+            { label: "A regular weeknight", key: "weeknight" }
+          ]
+        },
+        {
+          text: "How many people?",
+          choices: [
+            { label: "2 to 4", key: "small" },
+            { label: "5 to 8", key: "medium" },
+            { label: "9 or more", key: "large" }
+          ]
+        },
+        {
+          text: "What are you craving?",
+          choices: [
+            { label: "Something classic", key: "classic" },
+            { label: "Something big", key: "big" },
+            { label: "Something easy for the week", key: "easy" }
+          ]
+        }
+      ];
+
+      var results = {
+        alma: {
+          name: "The Alma",
+          price: "$70 for each person",
+          desc: "A small, classic dinner at home. Good food, made with care. You sit down with your family and eat."
+        },
+        bayou: {
+          name: "The Bayou",
+          price: "$120 for each person",
+          desc: "A big dinner for a big day. Lots of food and lots of flavor, made for a celebration with your people."
+        },
+        weekly: {
+          name: "Weekly Meals",
+          price: "",
+          desc: "Easy meals for a regular week. Dinner is taken care of, and you do not have to cook."
+        }
+      };
+
+      var answers = [];
+      var step = 0;
+
+      var quizCard = document.getElementById("quizCard");
+      var resultCard = document.getElementById("resultCard");
+      var stepLabel = document.getElementById("stepLabel");
+      var questionText = document.getElementById("questionText");
+      var choicesBox = document.getElementById("choices");
+      var backBtn = document.getElementById("backBtn");
+      var dots = [document.getElementById("dot1"), document.getElementById("dot2"), document.getElementById("dot3")];
+
+      function renderStep() {
+        var q = questions[step];
+        stepLabel.textContent = "Question " + (step + 1) + " of 3";
+        questionText.textContent = q.text;
+        choicesBox.innerHTML = "";
+        q.choices.forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice";
+          b.textContent = c.label;
+          b.addEventListener("click", function () { pick(c.key); });
+          choicesBox.appendChild(b);
+        });
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].className = "dot" + (i < step ? " done" : (i === step ? " on" : ""));
+        }
+        backBtn.classList.toggle("hidden", step === 0);
+      }
+
+      function pick(key) {
+        answers[step] = key;
+        if (step < 2) {
+          step++;
+          renderStep();
+        } else {
+          showResult();
+        }
+      }
+
+      function pickWinner() {
+        var score = { alma: 0, bayou: 0, weekly: 0 };
+        // Question 1: occasion
+        if (answers[0] === "family") score.alma += 2;
+        if (answers[0] === "celebration") score.bayou += 2;
+        if (answers[0] === "weeknight") score.weekly += 2;
+        // Question 2: how many people
+        if (answers[1] === "small") score.alma += 2;
+        if (answers[1] === "medium") score.bayou += 1;
+        if (answers[1] === "large") score.bayou += 2;
+        // Question 3: craving
+        if (answers[2] === "classic") score.alma += 2;
+        if (answers[2] === "big") score.bayou += 2;
+        if (answers[2] === "easy") score.weekly += 2;
+
+        var max = Math.max(score.alma, score.bayou, score.weekly);
+        if (score.weekly === max && (answers[0] === "weeknight" || answers[2] === "easy")) return "weekly";
+        if (score.bayou === max) return "bayou";
+        return "alma";
+      }
+
+      function labelFor(qIndex, key) {
+        var cs = questions[qIndex].choices;
+        for (var i = 0; i < cs.length; i++) { if (cs[i].key === key) return cs[i].label; }
+        return "";
+      }
+
+      function showResult() {
+        var key = pickWinner();
+        var r = results[key];
+        document.getElementById("resultName").textContent = r.name;
+        var priceEl = document.getElementById("resultPrice");
+        if (r.price) { priceEl.textContent = r.price; priceEl.classList.remove("hidden"); }
+        else { priceEl.classList.add("hidden"); }
+        document.getElementById("resultDesc").textContent = r.desc;
+        document.getElementById("answersNote").textContent =
+          "You picked: " + labelFor(0, answers[0]) + " · " + labelFor(1, answers[1]) + " people · " + labelFor(2, answers[2]) + ".";
+        quizCard.classList.add("hidden");
+        resultCard.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      backBtn.addEventListener("click", function () {
+        if (step > 0) { step--; renderStep(); }
+      });
+
+      document.getElementById("againBtn").addEventListener("click", function () {
+        answers = [];
+        step = 0;
+        resultCard.classList.add("hidden");
+        quizCard.classList.remove("hidden");
+        renderStep();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("toTop").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderStep();
+    </script>
+  </body>
+</html>
